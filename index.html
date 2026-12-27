@@ -78,8 +78,8 @@ select {
 <button class="button" data-app="phone"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDQ9Wml9-G71bP9_gkvhHDfUuf3tgd26KzYKHsLJXZ8A&s=10">Phone</button>
 </div>
 </div>
-<div class="screenshot">
-<img src="">
+<div class="preview-image">
+<img src="" class="screenshot">
 <select class="os-chooser">
   <option value="ios-27">iOS 27</option>
   <option value="ios-26">iOS 26</option>
@@ -104,26 +104,11 @@ function updatePreview() {
   const version = chooser.value;
   const path = `src/img/${currentApp}/${version}/home.png`;
 
-  console.log("[PREVIEW] Updating...");
-  console.log("[PREVIEW] App:", currentApp);
-  console.log("[PREVIEW] Version:", version);
-  console.log("[PREVIEW] Requested path:", path);
-
-  preview.onerror = () => {
-    console.error("[IMAGE ERROR] Failed to load:", path);
-  };
-
-  preview.onload = () => {
-    console.log("[IMAGE SUCCESS] Loaded:", preview.src);
-  };
-
   preview.src = path;
 }
 
 buttons.forEach(button => {
   button.addEventListener("click", () => {
-    console.log("[CLICK] App selected:", button.dataset.app);
-
     buttons.forEach(btn => btn.classList.remove("selected"));
 
     button.classList.add("selected");
@@ -134,7 +119,6 @@ buttons.forEach(button => {
 });
 
 chooser.addEventListener("change", () => {
-  console.log("[CHANGE] OS selected:", chooser.value);
   updatePreview();
 });
 
