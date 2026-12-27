@@ -17,7 +17,7 @@
 .hero-sidebar {
  background: #dee3e0;
  width: 250px;
- min-height: 100vh;
+ min-height: 98vh;
  padding: 20px;
  box-sizing: border-box;
  border-radius: 15px;
@@ -63,34 +63,60 @@ h2 {
   flex-direction: column;
   gap: 6px;
 }
+
+select {
+  padding: 5px 5px;
+  border-radius: 10px;
+}
 </style>
 <body>
 <div class="app">
 <div class="hero-sidebar">
 <h2 style="font-weight: bold;">iOS App History</h2>
 <div class="btn-group">
-<button class="button selected"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAzRTrSKqoVIxRO5bkuZSXsnqbBNI087vjTfTF9jaJtw&s=10">Apple Music</button>
-<button class="button"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDQ9Wml9-G71bP9_gkvhHDfUuf3tgd26KzYKHsLJXZ8A&s=10">Phone</button>
+<button class="button selected" data-app="apple-music"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAzRTrSKqoVIxRO5bkuZSXsnqbBNI087vjTfTF9jaJtw&s=10">Apple Music</button>
+<button class="button" data-app="phone"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDQ9Wml9-G71bP9_gkvhHDfUuf3tgd26KzYKHsLJXZ8A&s=10">Phone</button>
 </div>
 </div>
-<div class="preview">
-<img>
+<div class="preview-image">
+<img src="">
 <select class="os-chooser">
-<option>iOS 27</option>
-<option>iOS 26</option>
-<option>iOS 18</option>
+  <option value="ios-27">iOS 27</option>
+  <option value="ios-26">iOS 26</option>
+  <option value="ios-18">iOS 18</option>
 </select>
 </div>
 </div>
 <script>
 const buttons = document.querySelectorAll(".button");
+const chooser = document.querySelector(".os-chooser");
+const preview = document.querySelector(".preview-image");
+
+let currentApp = "apple-music";
+
+function updatePreview() {
+  const version = chooser.value;
+
+  preview.src = `src/img/${currentApp}/${version}/home.png`;
+
+  preview.onerror = () => {
+    preview.removeAttribute("src");
+  };
+}
 
 buttons.forEach(button => {
   button.addEventListener("click", () => {
     buttons.forEach(btn => btn.classList.remove("selected"));
+
     button.classList.add("selected");
+    currentApp = button.dataset.app;
+
+    updatePreview();
   });
 });
-</script>
+
+chooser.addEventListener("change", updatePreview);
+
+updatePreview();</script>
 </body>
 </html>
