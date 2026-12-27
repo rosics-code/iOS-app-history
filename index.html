@@ -88,24 +88,42 @@ select {
 </div>
 </div>
 <script>
+  console.log("[INIT] Starting app...");
+
 const buttons = document.querySelectorAll(".button");
 const chooser = document.querySelector(".os-chooser");
 const preview = document.querySelector(".screenshot");
-  
+
+console.log("[DOM] Buttons:", buttons.length);
+console.log("[DOM] OS chooser:", chooser);
+console.log("[DOM] Preview image:", preview);
+
 let currentApp = "apple-music";
 
 function updatePreview() {
   const version = chooser.value;
+  const path = `src/img/${currentApp}/${version}/home.png`;
 
-  preview.src = `src/img/${currentApp}/${version}/home.png`;
+  console.log("[PREVIEW] Updating...");
+  console.log("[PREVIEW] App:", currentApp);
+  console.log("[PREVIEW] Version:", version);
+  console.log("[PREVIEW] Requested path:", path);
 
   preview.onerror = () => {
-    preview.removeAttribute("src");
+    console.error("[IMAGE ERROR] Failed to load:", path);
   };
+
+  preview.onload = () => {
+    console.log("[IMAGE SUCCESS] Loaded:", preview.src);
+  };
+
+  preview.src = path;
 }
 
 buttons.forEach(button => {
   button.addEventListener("click", () => {
+    console.log("[CLICK] App selected:", button.dataset.app);
+
     buttons.forEach(btn => btn.classList.remove("selected"));
 
     button.classList.add("selected");
@@ -115,8 +133,12 @@ buttons.forEach(button => {
   });
 });
 
-chooser.addEventListener("change", updatePreview);
+chooser.addEventListener("change", () => {
+  console.log("[CHANGE] OS selected:", chooser.value);
+  updatePreview();
+});
 
-updatePreview();</script>
+updatePreview();
+</script>
 </body>
 </html>
