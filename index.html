@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<style>
+* {
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+.app {
+ display: flex;
+}
+
+.hero-sidebar {
+ background: #dee3e0;
+ width: 250px;
+ min-height: 100vh;
+ padding: 20px;
+ box-sizing: border-box;
+ border-radius: 15px;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+.button {
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  text-align: left;
+}
+
+.button:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.selected {
+  background-color: rgba(255, 255, 255, 0.7);
+  font-weight: bold;
+}
+
+.button img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+</style>
+<body>
+<div class="app">
+<div class="hero-sidebar">
+<h2 style="font-weight: bold;">iOS App History</h2>
+<div class="btn-group">
+<button class="button selected"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAzRTrSKqoVIxRO5bkuZSXsnqbBNI087vjTfTF9jaJtw&s=10">Apple Music</button>
+<button class="button"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDQ9Wml9-G71bP9_gkvhHDfUuf3tgd26KzYKHsLJXZ8A&s=10">Phone</button>
+</div>
+</div>
+<div class="preview">
+<img>
+<select class="os-chooser">
+<option>iOS 27</option>
+<option>iOS 26</option>
+<option>iOS 18</option>
+</select>
+</div>
+</div>
+<script>
+const buttons = document.querySelectorAll(".button");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(btn => btn.classList.remove("selected"));
+    button.classList.add("selected");
+  });
+});
+</script>
+</body>
+</html>
